@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task-05 — Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="weather-shell">
+    <!-- Top Location & Search Bar -->
+    <header class="top-bar">
+      <form class="search-form" id="searchForm">
+        <span class="pin-icon" aria-hidden="true">⌖</span>
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city (e.g. Mumbai, London, New York)..."
+          aria-label="Search city"
+        />
+        <button type="submit" class="icon-btn" title="Search">→</button>
+        <button type="button" class="icon-btn" id="geoBtn" title="Use my location">◎</button>
+      </form>
+      <div class="location-meta">
+        <span id="locationName">Brooklyn, New York, USA</span>
+        <span class="date-text" id="currentDate"></span>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Weather Display -->
+    <section class="main-grid">
+      <!-- Left: Temperature & Metrics -->
+      <div class="current-info">
+        <div class="temp-row">
+          <span class="temp-value" id="tempValue">--</span>
+          <span class="temp-unit">°c</span>
+        </div>
+        <p class="condition-text" id="conditionText">Loading weather...</p>
+
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric-label">Wind</span>
+            <strong class="metric-val" id="windValue">-- km/h</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Humidity</span>
+            <strong class="metric-val" id="humidityValue">--%</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Atmospheric Weather Illustration -->
+      <div class="weather-visual" id="weatherVisual" aria-hidden="true">
+        <div class="cloud-group">
+          <div class="cloud-glow" id="cloudGlow"></div>
+          <div class="cloud-body"></div>
+          <div class="lightning" id="lightningBolt" hidden>⚡</div>
+        </div>
+      </div>
+
+      <!-- Right: 6-Day Forecast Card -->
+      <aside class="forecast-card" aria-label="6-day forecast">
+        <ul class="forecast-list" id="forecastList"></ul>
+      </aside>
+    </section>
+
+    <!-- Bottom: Hourly Timeline & Wave -->
+    <section class="hourly-section" aria-label="Hourly forecast">
+      <div class="hourly-grid" id="hourlyGrid"></div>
+      <svg class="wave-svg" viewBox="0 0 800 50" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0,30 C100,10 180,42 280,25 C380,8 460,40 560,24 C660,8 730,38 800,22"
+          fill="none"
+          stroke="rgba(255,255,255,0.18)"
+          stroke-width="1.5"
+        />
+      </svg>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
